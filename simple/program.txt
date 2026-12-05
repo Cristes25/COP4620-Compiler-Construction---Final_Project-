@@ -1,0 +1,7 @@
+ARRAY numbers[5];
+SET i 0;
+REPEATN 5 {
+  SET numbers[i] i + 10;
+  PRINTNL numbers[i];
+  SET i i + 1;
+}
