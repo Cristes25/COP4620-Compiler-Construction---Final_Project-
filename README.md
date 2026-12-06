@@ -46,12 +46,17 @@ Dejé listas las bases de la tabla de símbolos (`table.h` y `table.c`), según 
 
 ## Parte de Cristiana: tabla de símbolos y ejecución
 
-- Guardar los arreglos, sus tamaños y sus valores.
-- Inicializar los elementos en cero.
-- Ejecutar la declaración y la asignación en `stmt.c`.
-- Obtener el valor de un elemento en `expr.c`.
+- **Tabla de símbolos (`table.h`, `table.c`):** la tabla de símbolos funciona como la memoria del intérprete. Agregué a `struct symbol` tres campos: `type`, que indica si el símbolo es una variable entera (`SYM_INT`) o un arreglo (`SYM_ARRAY`); `size`, que guarda el tamaño del arreglo; y `values`, un puntero a los elementos del arreglo. Así, un mismo nombre en la tabla puede representar una variable o un arreglo.
 
-_(documentación de lo que le corresponde a Cristiana)_
+- **Declaración e inicialización en cero (`declare_array`):** cuando se declara un arreglo, `declare_array` lo registra en la tabla con su tamaño y reserva la memoria de sus elementos con `calloc`, que deja todos los elementos en cero. Si el arreglo se vuelve a declarar, se libera la memoria anterior y se crea de nuevo con el nuevo tamaño.
+
+- **Acceso a los elementos (`set_array_element`, `get_array_element`):** la primera cambia el valor de un elemento y la segunda lo devuelve. Ambas buscan el arreglo por su nombre con `find_symbol`. En ellas dejé marcado el lugar donde Jorge agrega la detección de errores.
+
+- **Ejecución de sentencias (`stmt.c`):** en `execute_stmt` agregué dos casos. `STMT_ARRAY` (`ARRAY numbers[5];`) evalúa el tamaño y llama a `declare_array`. `STMT_SET_ARRAY` (`SET numbers[i] 10;`) evalúa el índice, guardado en `var->left`, y el nuevo valor, guardado en `val`, y llama a `set_array_element`.
+
+- **Evaluación de expresiones (`expr.c`):** en `expr_evaluate` agregué el caso `EXPR_ARRAY`. Como la función ya evalúa `e->left` antes del `switch`, `l` contiene el índice, y basta con llamar a `get_array_element(e->vname, l)`. Por eso el índice puede ser un número, una variable o una operación, como `numbers[j + 1]`, y el elemento puede usarse en `PRINT` y en operaciones aritméticas.
+
+- **`print_table`:** estaba declarada en `table.h` pero no implementada. La implementé para que muestre las variables y los arreglos con todos sus elementos, lo cual sirve para depurar.
 
 ## Parte de Jorge: errores y pruebas
 
@@ -61,4 +66,4 @@ _(documentación de lo que le corresponde a Cristiana)_
 - Crear al menos cinco programas de prueba, incluido el recorrido de arreglos.
 - Crear un programa de prueba con accesos inválidos.
 
-_(documentación de lo que le corresponde a Jorge)_
+_(documentación de lo que le corresponde a Jorge)_

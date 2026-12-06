@@ -71,7 +71,9 @@ int expr_evaluate(struct expr* e) {
         exit(0);
       }
     }
-    /* Cristiana agrega aqui case EXPR_ARRAY (l es el indice) */
+    case EXPR_ARRAY:
+      /* NUEVO: l es el valor del indice (ya evaluado desde e->left) */
+      return get_array_element(e->vname, l);
   }
   return 0;
 }
@@ -89,4 +91,4 @@ int print_expr(struct expr* e, int wnewline) {
     wnewline == 1 ? printf("%d\n", value) : printf("%d", value);
   }
   return 0;
-}
+}

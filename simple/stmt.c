@@ -45,9 +45,20 @@ int execute_stmt(struct stmt *s) {
     print_expr(s->var, 0);
   } else if (s->kind == STMT_PRINTNL) {
     print_expr(s->var, 1);
+  } else if (s->kind == STMT_ARRAY) {
+    /* NUEVO: ARRAY nombre[tamano];
+       var guarda el nombre, val guarda el tamano */
+    int size = expr_evaluate(s->val);
+    declare_array((s->var)->vname, size);
+  } else if (s->kind == STMT_SET_ARRAY) {
+    /* NUEVO: SET nombre[indice] valor;
+       var es un nodo EXPR_ARRAY (vname = nombre, left = indice),
+       val es la expresion del nuevo valor */
+    int index = expr_evaluate((s->var)->left);
+    int value = expr_evaluate(s->val);
+    set_array_element((s->var)->vname, index, value);
   }
-  /* Cristiana agrega aqui STMT_ARRAY y STMT_SET_ARRAY */
 
   execute_stmt(s->next);
   return 0;
-}
+}
