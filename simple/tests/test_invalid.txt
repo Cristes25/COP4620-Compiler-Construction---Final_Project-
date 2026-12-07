@@ -1,0 +1,5 @@
+ARRAY numbers[5];
+SET numbers[0] 10;
+PRINTNL ghost[0];
+PRINTNL numbers[0 - 1];
+PRINTNL numbers[5];

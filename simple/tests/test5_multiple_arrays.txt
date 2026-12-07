@@ -1,0 +1,19 @@
+ARRAY a[4];
+ARRAY b[4];
+ARRAY c[4];
+SET i 0;
+REPEATN 4 {
+  SET a[i] i + 1;
+  SET b[i] i * 2 + 1;
+  SET c[i] a[i] + b[i];
+  SET i i + 1;
+}
+SET maxVal c[0];
+SET i 0;
+REPEATN 4 {
+  PRINTNL c[i];
+  IF c[i] > maxVal THEN SET maxVal c[i];
+  SET i i + 1;
+}
+PRINT "Max: ";
+PRINTNL maxVal;

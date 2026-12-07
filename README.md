@@ -6,9 +6,14 @@ Proyecto final: extensión del intérprete SIMPLE para soportar arreglos de ente
 
 ## Instrucciones
 
-Requisitos: Flex, Bison y GCC.
+Requisitos: Flex, Bison y GCC (por ejemplo, desde Cygwin en Windows o terminal en Linux/macOS).
 
-1. Escribir el programa SIMPLE en `program.txt`, en la misma carpeta.
+1. Entrar a la carpeta `simple` y escribir (o copiar) el programa SIMPLE en `program.txt`:
+
+```bash
+cd simple
+```
+
 2. Compilar:
 
 ```bash
@@ -21,6 +26,31 @@ gcc parser.tab.c lex.yy.c expr.c stmt.c table.c -o simple
 
 ```bash
 ./simple
+```
+
+### Cómo correr los programas de prueba (`simple/tests/`)
+
+El intérprete siempre lee el archivo `program.txt` dentro de `simple/`. Para ejecutar cada prueba, cópiala a `program.txt` y corre `./simple`:
+
+```bash
+cp tests/test1_declaration.txt program.txt && ./simple
+cp tests/test2_assignment_access.txt program.txt && ./simple
+cp tests/test3_expr_indices.txt program.txt && ./simple
+cp tests/test4_traversal.txt program.txt && ./simple
+cp tests/test5_multiple_arrays.txt program.txt && ./simple
+```
+
+Para probar los accesos inválidos de `tests/test_invalid.txt` (el intérprete se detiene con `exit(1)` al detectar el primer error):
+
+```bash
+# 1) Arreglo no declarado (se detiene en ghost[0])
+cp tests/test_invalid.txt program.txt && ./simple
+
+# 2) Índice negativo (omite la línea de ghost para llegar a numbers[0 - 1])
+grep -v ghost tests/test_invalid.txt > program.txt && ./simple
+
+# 3) Índice >= tamaño (omite ghost y 0 - 1 para llegar a numbers[5])
+grep -v -e ghost -e "0 - 1" tests/test_invalid.txt > program.txt && ./simple
 ```
 
 Sintaxis de arreglos:
@@ -60,10 +90,16 @@ Dejé listas las bases de la tabla de símbolos (`table.h` y `table.c`), según 
 
 ## Parte de Jorge: errores y pruebas
 
-- Detectar el acceso a un arreglo no declarado.
-- Detectar índices negativos.
-- Detectar índices mayores o iguales al tamaño del arreglo.
-- Crear al menos cinco programas de prueba, incluido el recorrido de arreglos.
-- Crear un programa de prueba con accesos inválidos.
+- **Detección de errores (`table.c`):** implementé la función auxiliar `check_array_access`, que es llamada tanto por `set_array_element` como por `get_array_element` antes de leer o modificar `table[pos].values[index]`. Valida en orden los tres errores requeridos e imprime un mensaje descriptivo antes de terminar la ejecución con `exit(1)`:
+  1. **Arreglo no declarado (o símbolo que no es arreglo):** verifica `pos < 0 || table[pos].type != SYM_ARRAY`. También protege contra el caso en que se intente indexar una variable entera normal.
+  2. **Índice negativo:** verifica `index < 0`.
+  3. **Índice fuera de rango:** verifica `index >= table[pos].size`.
 
-_(documentación de lo que le corresponde a Jorge)_
+- **Programas de prueba válidos (`simple/tests/`):** creé cinco programas para cubrir toda la funcionalidad nueva:
+  - `test1_declaration.txt`: declara dos arreglos (`numbers[5]` y `scores[3]`) e imprime todos sus elementos para verificar la inicialización automática en `0`.
+  - `test2_assignment_access.txt`: asigna valores con `SET`, imprime elementos con `PRINTNL` y los combina en operaciones aritméticas.
+  - `test3_expr_indices.txt`: utiliza constantes, variables (`i`, `j`) y expresiones aritméticas (`j + 1`, `i + j`, `i * 2`, `i * 2 + 1`) como índices tanto en `SET` como en lecturas.
+  - `test4_traversal.txt`: recorre un arreglo usando `REPEATN` y `REPEATIF` para llenarlo, imprimir cada elemento y calcular la suma total (`150`).
+  - `test5_multiple_arrays.txt`: trabaja con tres arreglos simultáneos (`a`, `b`, `c`) y usa `IF` dentro de un ciclo `REPEATN` para obtener el valor máximo (`11`).
+
+- **Programa de prueba con accesos inválidos (`simple/tests/test_invalid.txt`):** incluye los tres casos de error: acceso a un arreglo no declarado (`ghost[0]`), índice negativo mediante resta (`numbers[0 - 1]`, ya que SIMPLE no tiene operador unario `-`) e índice igual al tamaño del arreglo (`numbers[5]`). Como el intérprete termina al primer error detectado, en la sección de instrucciones se muestran los comandos para verificar cada uno de los tres errores.

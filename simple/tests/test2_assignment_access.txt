@@ -1,0 +1,10 @@
+ARRAY numbers[5];
+SET numbers[0] 10;
+SET numbers[1] 20;
+SET numbers[2] 30;
+SET numbers[3] numbers[0] + numbers[1];
+SET numbers[4] numbers[2] * 2 - numbers[0];
+PRINTNL numbers[0];
+PRINTNL numbers[1] + numbers[2];
+PRINTNL numbers[3];
+PRINTNL numbers[4];

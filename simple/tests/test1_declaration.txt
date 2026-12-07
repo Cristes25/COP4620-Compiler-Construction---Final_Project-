@@ -1,0 +1,12 @@
+ARRAY numbers[5];
+ARRAY scores[3];
+PRINTNL "numbers:";
+PRINTNL numbers[0];
+PRINTNL numbers[1];
+PRINTNL numbers[2];
+PRINTNL numbers[3];
+PRINTNL numbers[4];
+PRINTNL "scores:";
+PRINTNL scores[0];
+PRINTNL scores[1];
+PRINTNL scores[2];
