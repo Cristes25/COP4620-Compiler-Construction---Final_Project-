@@ -1,0 +1,15 @@
+ARRAY nums[5];
+SET i 0;
+REPEATN 5 {
+  SET nums[i] i * 10 + 10;
+  SET i i + 1;
+}
+SET sum 0;
+SET k 0;
+REPEATIF k < 5 {
+  PRINTNL nums[k];
+  SET sum sum + nums[k];
+  SET k k + 1;
+}
+PRINT "Sum: ";
+PRINTNL sum;

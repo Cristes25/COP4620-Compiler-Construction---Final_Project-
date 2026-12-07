@@ -1,14 +1,14 @@
-/* A Bison parser, made by GNU Bison 2.3.  */
+/* A Bison parser, made by GNU Bison 3.8.2.  */
 
-/* Skeleton interface for Bison's Yacc-like parsers in C
+/* Bison interface for Yacc-like parsers in C
 
-   Copyright (C) 1984, 1989, 1990, 2000, 2001, 2002, 2003, 2004, 2005, 2006
-   Free Software Foundation, Inc.
+   Copyright (C) 1984, 1989-1990, 2000-2015, 2018-2021 Free Software Foundation,
+   Inc.
 
-   This program is free software; you can redistribute it and/or modify
+   This program is free software: you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
-   the Free Software Foundation; either version 2, or (at your option)
-   any later version.
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
 
    This program is distributed in the hope that it will be useful,
    but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -16,9 +16,7 @@
    GNU General Public License for more details.
 
    You should have received a copy of the GNU General Public License
-   along with this program; if not, write to the Free Software
-   Foundation, Inc., 51 Franklin Street, Fifth Floor,
-   Boston, MA 02110-1301, USA.  */
+   along with this program.  If not, see <https://www.gnu.org/licenses/>.  */
 
 /* As a special exception, you may create a larger work that contains
    part or all of the Bison parser skeleton and distribute that work
@@ -33,93 +31,86 @@
    This special exception was added by the Free Software Foundation in
    version 2.2 of Bison.  */
 
-/* Tokens.  */
+/* DO NOT RELY ON FEATURES THAT ARE NOT DOCUMENTED in the manual,
+   especially those whose name start with YY_ or yy_.  They are
+   private implementation details that can be changed or removed.  */
+
+#ifndef YY_YY_PARSER_TAB_H_INCLUDED
+# define YY_YY_PARSER_TAB_H_INCLUDED
+/* Debug traces.  */
+#ifndef YYDEBUG
+# define YYDEBUG 0
+#endif
+#if YYDEBUG
+extern int yydebug;
+#endif
+
+/* Token kinds.  */
 #ifndef YYTOKENTYPE
 # define YYTOKENTYPE
-   /* Put the tokens into the symbol table, so that GDB and other debuggers
-      know about them.  */
-   enum yytokentype {
-     PLUS = 258,
-     MINUS = 259,
-     TIMES = 260,
-     DIVIDE = 261,
-     MODULE = 262,
-     LESS = 263,
-     GREATER = 264,
-     EQUAL = 265,
-     AND = 266,
-     OR = 267,
-     NOT = 268,
-     LBRACE = 269,
-     RBRACE = 270,
-     SEMI = 271,
-     LBRACKET = 272,
-     RBRACKET = 273,
-     SET = 274,
-     IF = 275,
-     IFELSE = 276,
-     THEN = 277,
-     ELSE = 278,
-     REPEATN = 279,
-     REPEATIF = 280,
-     PRINT = 281,
-     PRINTNL = 282,
-     ARRAY = 283,
-     NUMBER = 284,
-     STRING = 285,
-     VNAME = 286
-   };
+  enum yytokentype
+  {
+    YYEMPTY = -2,
+    YYEOF = 0,                     /* "end of file"  */
+    YYerror = 256,                 /* error  */
+    YYUNDEF = 257,                 /* "invalid token"  */
+    PLUS = 258,                    /* PLUS  */
+    MINUS = 259,                   /* MINUS  */
+    TIMES = 260,                   /* TIMES  */
+    DIVIDE = 261,                  /* DIVIDE  */
+    MODULE = 262,                  /* MODULE  */
+    LESS = 263,                    /* LESS  */
+    GREATER = 264,                 /* GREATER  */
+    EQUAL = 265,                   /* EQUAL  */
+    AND = 266,                     /* AND  */
+    OR = 267,                      /* OR  */
+    NOT = 268,                     /* NOT  */
+    LBRACE = 269,                  /* LBRACE  */
+    RBRACE = 270,                  /* RBRACE  */
+    SEMI = 271,                    /* SEMI  */
+    LBRACKET = 272,                /* LBRACKET  */
+    RBRACKET = 273,                /* RBRACKET  */
+    SET = 274,                     /* SET  */
+    IF = 275,                      /* IF  */
+    IFELSE = 276,                  /* IFELSE  */
+    THEN = 277,                    /* THEN  */
+    ELSE = 278,                    /* ELSE  */
+    REPEATN = 279,                 /* REPEATN  */
+    REPEATIF = 280,                /* REPEATIF  */
+    PRINT = 281,                   /* PRINT  */
+    PRINTNL = 282,                 /* PRINTNL  */
+    ARRAY = 283,                   /* ARRAY  */
+    NUMBER = 284,                  /* NUMBER  */
+    STRING = 285,                  /* STRING  */
+    VNAME = 286                    /* VNAME  */
+  };
+  typedef enum yytokentype yytoken_kind_t;
 #endif
-/* Tokens.  */
-#define PLUS 258
-#define MINUS 259
-#define TIMES 260
-#define DIVIDE 261
-#define MODULE 262
-#define LESS 263
-#define GREATER 264
-#define EQUAL 265
-#define AND 266
-#define OR 267
-#define NOT 268
-#define LBRACE 269
-#define RBRACE 270
-#define SEMI 271
-#define LBRACKET 272
-#define RBRACKET 273
-#define SET 274
-#define IF 275
-#define IFELSE 276
-#define THEN 277
-#define ELSE 278
-#define REPEATN 279
-#define REPEATIF 280
-#define PRINT 281
-#define PRINTNL 282
-#define ARRAY 283
-#define NUMBER 284
-#define STRING 285
-#define VNAME 286
 
-
-
-
+/* Value type.  */
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
-typedef union YYSTYPE
-#line 21 "parser.y"
+union YYSTYPE
 {
+#line 21 "parser.y"
+
   struct stmt * stmt;
   struct expr * expr;
   char* str;
   int numb;
-}
-/* Line 1529 of yacc.c.  */
-#line 118 "parser.tab.h"
-	YYSTYPE;
-# define yystype YYSTYPE /* obsolescent; will be withdrawn */
-# define YYSTYPE_IS_DECLARED 1
+
+#line 102 "parser.tab.h"
+
+};
+typedef union YYSTYPE YYSTYPE;
 # define YYSTYPE_IS_TRIVIAL 1
+# define YYSTYPE_IS_DECLARED 1
 #endif
+
 
 extern YYSTYPE yylval;
 
+
+int yyparse (void);
+
+
+#endif /* !YY_YY_PARSER_TAB_H_INCLUDED  */

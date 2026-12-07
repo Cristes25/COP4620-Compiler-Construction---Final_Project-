@@ -1,0 +1,15 @@
+ARRAY data[6];
+SET i 2;
+SET j 1;
+SET data[0] 5;
+SET data[i] 15;
+SET data[j + 1] data[j + 1] + 5;
+SET data[i + j] 30;
+SET data[i * 2] data[0] + data[i];
+SET data[i * 2 + 1] 99;
+PRINTNL data[0];
+PRINTNL data[i];
+PRINTNL data[j + 1];
+PRINTNL data[i + j];
+PRINTNL data[i * 2];
+PRINTNL data[i * 2 + 1];

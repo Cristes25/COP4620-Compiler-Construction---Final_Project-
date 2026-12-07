@@ -46,19 +46,34 @@ void declare_array(char *sname, int size) {
   table[pos].values = calloc(size, sizeof(int));
 }
 
+/* NUEVO: valida que el arreglo exista y el indice este dentro de rango */
+static int check_array_access(char *sname, int index) {
+  int pos = find_symbol(sname);
+  if (pos < 0 || table[pos].type != SYM_ARRAY) {
+    printf("Error: undeclared array %s\n", sname);
+    exit(1);
+  }
+  if (index < 0) {
+    printf("Error: negative index %d for array %s\n", index, sname);
+    exit(1);
+  }
+  if (index >= table[pos].size) {
+    printf("Error: index %d out of bounds for array %s (size %d)\n",
+           index, sname, table[pos].size);
+    exit(1);
+  }
+  return pos;
+}
+
 /* NUEVO: asigna un valor a un elemento del arreglo */
 void set_array_element(char *sname, int index, int svalue) {
-  int pos = find_symbol(sname);
-  /* Jorge agrega aqui la deteccion de errores (arreglo no declarado,
-     indice negativo, indice >= tamano) */
+  int pos = check_array_access(sname, index);
   table[pos].values[index] = svalue;
 }
 
 /* NUEVO: devuelve el valor de un elemento del arreglo */
 int get_array_element(char *sname, int index) {
-  int pos = find_symbol(sname);
-  /* Jorge agrega aqui la deteccion de errores (arreglo no declarado,
-     indice negativo, indice >= tamano) */
+  int pos = check_array_access(sname, index);
   return table[pos].values[index];
 }
 
